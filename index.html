@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CheckPrev · Manutenção Preventiva</title>
+<meta name="description" content="Controle de manutenção preventiva dos setores Balança, Tombador e Armazém.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a0f14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<!-- ===================== TELA DE LOGIN ===================== -->
+<div id="login" class="login hidden">
+  <section class="login-brand">
+    <div class="brand big">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none">
+          <rect x="2" y="2" width="36" height="36" rx="11" fill="url(#lg)"/>
+          <path d="M11 25.5h19M11 14.5h10" stroke="#101820" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M12 20.5h2.4M18 20.5h2.4M24 20.5h2.4" stroke="#101820" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+          <circle cx="28.5" cy="24" r="5.5" fill="#101820"/>
+          <path d="M25.9 24.1l1.9 1.9 3.5-3.7" stroke="#ffce6b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs><linearGradient id="lg" x1="2" y1="2" x2="38" y2="38"><stop stop-color="#ffc861"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>
+        </svg>
+      </span>
+      <span class="brand-txt"><strong>CheckPrev</strong><small>manutenção preventiva</small></span>
+    </div>
+
+    <h1>Tudo que precisa de troca,<br><span>na palma da mão.</span></h1>
+    <p class="login-sub">Balança, tombador e armazém com histórico de cada componente: quem trocou, quando e o que ficou pendente.</p>
+
+    <div id="login-art" class="login-art" aria-hidden="true"></div>
+
+    <ul class="login-feats">
+      <li><span class="feat-ico">01</span> Clique na torre, na cancela ou no portão</li>
+      <li><span class="feat-ico">02</span> Veja a última troca de cada peça</li>
+      <li><span class="feat-ico">03</span> Registre com seu login em segundos</li>
+    </ul>
+  </section>
+
+  <section class="login-card">
+    <div class="login-card-in">
+      <span class="eyebrow">Acesso da equipe</span>
+      <h2>Entrar</h2>
+      <p class="muted">Selecione seu nome e informe o PIN.</p>
+
+      <div id="team-list" class="team-list"></div>
+
+      <form id="login-form" class="login-form" autocomplete="off">
+        <label for="pin">PIN de acesso</label>
+        <div class="pin-row">
+          <input id="pin" name="pin" type="password" inputmode="numeric" maxlength="8" placeholder="••••" disabled>
+          <button class="btn btn-primary" type="submit" id="login-btn" disabled>Entrar</button>
+        </div>
+        <p class="login-msg" id="login-msg"></p>
+      </form>
+
+      <p class="hint">PIN padrão <b>1234</b> · configure em <code>assets/js/config.js</code></p>
+      <p class="mode-line" id="login-mode"></p>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== APP ===================== -->
+<div id="app" class="app hidden">
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="#/" data-nav="#/">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <rect x="2" y="2" width="36" height="36" rx="11" fill="url(#lg2)"/>
+            <path d="M11 25.5h19M11 14.5h10" stroke="#101820" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M12 20.5h2.4M18 20.5h2.4M24 20.5h2.4" stroke="#101820" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+            <circle cx="28.5" cy="24" r="5.5" fill="#101820"/>
+            <path d="M25.9 24.1l1.9 1.9 3.5-3.7" stroke="#ffce6b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs><linearGradient id="lg2" x1="2" y1="2" x2="38" y2="38"><stop stop-color="#ffc861"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>
+          </svg>
+        </span>
+        <span class="brand-txt"><strong>CheckPrev</strong><small>manutenção preventiva</small></span>
+      </a>
+
+      <nav class="nav" aria-label="Menu principal">
+        <a href="#/" data-nav="#/">Setores</a>
+        <a href="#/historico" data-nav="#/historico">Histórico</a>
+        <a href="#/equipe" data-nav="#/equipe">Equipe</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <span id="mode-badge" class="mode-badge" title="Origem dos dados"></span>
+        <button class="btn btn-primary btn-new" data-action="novo">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <span>Registrar</span>
+        </button>
+        <button class="userchip" data-action="menu-user" title="Sua conta">
+          <span class="avatar" id="user-avatar">--</span>
+          <span class="userchip-txt"><strong id="user-name">—</strong><small id="user-role">—</small></span>
+        </button>
+      </div>
+    </div>
+
+    <div id="user-menu" class="user-menu hidden">
+      <div class="user-menu-head">
+        <span class="avatar lg" id="menu-avatar">--</span>
+        <div><strong id="menu-name">—</strong><small id="menu-role">—</small></div>
+      </div>
+      <button class="user-menu-item" data-action="logout">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H5a2 2 0 00-2 2v10a2 2 0 002 2h3M13 14l4-4-4-4M17 10H8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        Sair da conta
+      </button>
+    </div>
+  </header>
+
+  <main id="view" class="view" tabindex="-1"></main>
+
+  <footer class="foot">
+    <span>CheckPrev · Manutenção preventiva</span>
+    <span id="foot-mode"></span>
+  </footer>
+</div>
+
+<div id="modal-root"></div>
+<div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+<noscript><p style="padding:24px;color:#fff;background:#111">Este app precisa de JavaScript habilitado.</p></noscript>
+
+<script src="assets/js/firebase-config.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/diagrams.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+rules_version = '2';
+
+// ============================================================
+//  CheckPrev — regras do Cloud Firestore
+//  Cole em: Firebase Console > Firestore > Regras > Publicar
+// ============================================================
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Histórico de manutenções
+    match /registros/{registro} {
+
+      // qualquer pessoa autenticada (login anônimo) pode ler
+      allow read: if request.auth != null;
+
+      // só cria registro com os campos obrigatórios e tipos corretos
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasAll([
+             'componenteId', 'setorId', 'ativoId',
+             'tipo', 'data', 'usuarioId', 'usuarioNome', 'criadoEm'
+           ])
+        && request.resource.data.componenteId is string
+        && request.resource.data.setorId is string
+        && request.resource.data.ativoId is string
+        && request.resource.data.data is string
+        && request.resource.data.data.size() == 10
+        && request.resource.data.tipo in ['troca', 'manutencao', 'inspecao']
+        && request.resource.data.usuarioId is string
+        && request.resource.data.usuarioNome is string
+        && request.resource.data.criadoEm is string;
+
+      // edição/exclusão: apenas autenticados.
+      // Para restringir a exclusão ao encarregado, troque para
+      // Firebase Authentication com contas reais e use:
+      //   allow delete: if request.auth.token.email == 'horacio@empresa.com';
+      allow update, delete: if request.auth != null;
+    }
+
+    // bloqueia qualquer outra coleção
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
