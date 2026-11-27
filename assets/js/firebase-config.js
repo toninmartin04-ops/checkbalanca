@@ -16,10 +16,10 @@
    O passo a passo completo está no README.md.
    ========================================================= */
 window.FIREBASE_CONFIG = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyBZM1aOCmChj35yaYbggRUNwa8h__Ls67Q",
+  authDomain: "checkbalanca.firebaseapp.com",
+  projectId: "checkbalanca",
+  storageBucket: "checkbalanca.firebasestorage.app",
+  messagingSenderId: "254958832064",
+  appId: "1:254958832064:web:1d0c7ea5cd95ce1a39a025"
 };
